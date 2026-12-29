@@ -83,38 +83,38 @@
 
     <!-- STICKY HEADER -->
     <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
-      <div class="max-w-[1360px] mx-auto px-md sm:px-lg lg:px-2xl h-[68px] lg:h-[76px] flex items-center justify-between gap-sm lg:gap-lg">
-        <div class="flex items-center gap-sm">
-          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden w-9 h-9 rounded-full border border-outline-variant bg-surface text-on-surface hover:bg-light-green flex items-center justify-center">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      <div class="max-w-[1360px] mx-auto px-sm sm:px-lg xl:px-2xl h-[64px] lg:h-[76px] flex items-center justify-between gap-sm xl:gap-lg">
+        <div class="flex items-center gap-xs sm:gap-sm min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-outline-variant bg-surface text-on-surface hover:bg-light-green flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px] sm:text-[20px]" aria-hidden="true">menu</span>
           </button>
-          <a href="index.html" class="flex items-center gap-md shrink-0 group">
-            <img src="images/logo.svg" alt="Aranya Harvest logo" class="w-12 h-12 rounded-full transition-transform group-hover:scale-105">
-            <span class="flex flex-col">
-              <span class="font-title text-title-lg text-on-surface leading-tight">Aranya Harvest</span>
-              <span class="font-label text-label-sm text-on-surface-variant tracking-wider uppercase">Botanicals &amp; Exports</span>
+          <a href="index.html" class="flex items-center gap-xs sm:gap-sm xl:gap-md shrink-0 group min-w-0">
+            <img src="images/logo.svg" alt="Aranya Harvest logo" class="w-9 h-9 sm:w-10 sm:h-10 xl:w-12 xl:h-12 rounded-full shrink-0 transition-transform group-hover:scale-105">
+            <span class="flex flex-col min-w-0">
+              <span class="font-title text-title-md xl:text-title-lg text-on-surface leading-tight truncate">Aranya Harvest</span>
+              <span class="hidden sm:block font-label text-[10px] xl:text-label-sm text-on-surface-variant tracking-wider uppercase truncate">Botanicals &amp; Exports</span>
             </span>
           </a>
         </div>
 
-        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-xs">
-          <a href="index.html" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors">Home</a>
-          <a href="catalog.html" class="px-md py-sm rounded-full bg-light-green text-on-light-green font-label text-label-lg transition-colors">Catalog</a>
-          <a href="index.html#bestsellers" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors">Best Sellers</a>
-          <a href="index.html#about" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors">About Us</a>
-          <a href="index.html#footer" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors">Contact Us</a>
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-xs shrink-0">
+          <a href="index.html" class="px-2.5 xl:px-md py-1.5 xl:py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-sm xl:text-label-lg whitespace-nowrap transition-colors">Home</a>
+          <a href="catalog.html" class="px-2.5 xl:px-md py-1.5 xl:py-sm rounded-full bg-light-green text-on-light-green font-label text-label-sm xl:text-label-lg whitespace-nowrap transition-colors">Catalog</a>
+          <a href="index.html#bestsellers" class="px-2.5 xl:px-md py-1.5 xl:py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-sm xl:text-label-lg whitespace-nowrap transition-colors">Best Sellers</a>
+          <a href="index.html#about" class="px-2.5 xl:px-md py-1.5 xl:py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-sm xl:text-label-lg whitespace-nowrap transition-colors">About Us</a>
+          <a href="index.html#footer" class="px-2.5 xl:px-md py-1.5 xl:py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-sm xl:text-label-lg whitespace-nowrap transition-colors">Contact Us</a>
         </nav>
 
-        <div class="flex items-center gap-xs sm:gap-sm shrink-0">
-          <select id="currency-select" aria-label="Select currency" class="h-9 sm:h-10 pl-sm pr-lg rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-sm focus:border-primary focus:ring-0 cursor-pointer">
+        <div class="flex items-center gap-xs xl:gap-sm shrink-0">
+          <select id="currency-select" aria-label="Select currency" class="hidden sm:block h-9 xl:h-10 pl-sm pr-lg rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-sm focus:border-primary focus:ring-0 cursor-pointer">
             <option value="USD">USD $</option>
             <option value="GBP">GBP £</option>
             <option value="EUR">EUR €</option>
             <option value="INR">INR ₹</option>
             <option value="AED">AED</option>
           </select>
-          <button id="cart-btn" type="button" aria-label="Shopping Cart" class="relative inline-flex items-center gap-xs px-sm sm:px-md h-9 sm:h-10 rounded-full bg-light-green text-on-light-green hover:bg-light-green-hover transition-colors">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <button id="cart-btn" type="button" aria-label="Shopping Cart" class="relative inline-flex items-center gap-xs px-2.5 sm:px-sm xl:px-md h-8 sm:h-9 xl:h-10 rounded-full bg-light-green text-on-light-green hover:bg-light-green-hover transition-colors">
+            <span class="material-symbols-outlined text-[18px] xl:text-[20px]" aria-hidden="true">shopping_bag</span>
             <span id="cart-count" class="font-label text-label-sm tabular-nums">0</span>
           </button>
         </div>
@@ -125,6 +125,16 @@
         <a href="catalog.html" class="px-md py-sm rounded-full bg-light-green text-on-light-green font-label text-label-lg">Catalog</a>
         <a href="index.html#bestsellers" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green font-label text-label-lg">Best Sellers</a>
         <a href="index.html#about" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green font-label text-label-lg">About Us</a>
+        <div class="sm:hidden flex items-center justify-between pt-sm mt-xs border-t border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant">Currency</span>
+          <select id="mobile-currency-select" aria-label="Select currency mobile" class="h-9 pl-sm pr-lg rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-sm">
+            <option value="USD">USD $</option>
+            <option value="GBP">GBP £</option>
+            <option value="EUR">EUR €</option>
+            <option value="INR">INR ₹</option>
+            <option value="AED">AED</option>
+          </select>
+        </div>
       </nav>
     </header>
 
@@ -461,14 +471,24 @@
       }
 
       var curSel = document.getElementById('currency-select');
-      curSel.value = activeCurrency;
-      curSel.addEventListener('change', function () {
-        activeCurrency = curSel.value;
+      var mobCurSel = document.getElementById('mobile-currency-select');
+      function setCatalogCurrency(val) {
+        activeCurrency = val;
+        if (curSel) curSel.value = val;
+        if (mobCurSel) mobCurSel.value = val;
         try { localStorage.setItem('aranya_currency', activeCurrency); } catch (e) {}
         renderCart();
         renderCatalog();
         showToast('Currency switched to ' + activeCurrency);
-      });
+      }
+      if (curSel) {
+        curSel.value = activeCurrency;
+        curSel.addEventListener('change', function () { setCatalogCurrency(curSel.value); });
+      }
+      if (mobCurSel) {
+        mobCurSel.value = activeCurrency;
+        mobCurSel.addEventListener('change', function () { setCatalogCurrency(mobCurSel.value); });
+      }
 
       document.getElementById('catalog-search').addEventListener('input', renderCatalog);
       document.getElementById('catalog-sort').addEventListener('change', renderCatalog);
