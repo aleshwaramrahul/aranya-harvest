@@ -2,6 +2,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aranya Harvest — Pure Botanical &amp; Artisanal Exports</title>
+  <meta name="description" content="Aranya Harvest exports India's finest exotic fruits, raw forest honeys, artisanal pickles, handmade botanical soaps, and traditional podis worldwide.">
+  <meta property="og:title" content="Aranya Harvest — Pure Botanical &amp; Artisanal Exports">
+  <meta property="og:description" content="Tree-ripened exotic fruits, raw highland honey, small-batch pickles, handmade soaps, and organic herbals dispatched globally.">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -104,6 +108,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
+    section[id], footer[id] { scroll-margin-top: 84px; }
+    :focus-visible { outline: 2px solid #000000; outline-offset: 2px; }
     .hero-perspective { perspective: 1400px; transform-style: preserve-3d; }
     .hero-item-3d {
       transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease-out, filter 550ms ease-out;
@@ -146,12 +152,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Primary Navigation -->
         <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-xs">
-          <a href="#hero" class="px-md py-sm rounded-full bg-light-green text-on-light-green font-label text-label-lg transition-colors duration-state-change">Home</a>
-          <a href="catalog.html" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors duration-state-change">Catalog</a>
-          <a href="#bestsellers" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors duration-state-change">Shop</a>
-          <a href="#categories" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors duration-state-change">Categories</a>
-          <a href="#about" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors duration-state-change">About Us</a>
-          <a href="#footer" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors duration-state-change">Contact Us</a>
+          <a href="#hero" class="px-sm xl:px-md py-sm rounded-full bg-light-green text-on-light-green font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">Home</a>
+          <a href="catalog.html" class="px-sm xl:px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">Catalog</a>
+          <a href="#bestsellers" class="px-sm xl:px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">Shop</a>
+          <a href="#categories" class="px-sm xl:px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">Categories</a>
+          <a href="#about" class="px-sm xl:px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">About Us</a>
+          <a href="#footer" class="px-sm xl:px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">Contact Us</a>
         </nav>
 
         <!-- Utility Icons -->
@@ -264,28 +270,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
 
               <!-- Right Column: 3D Depth Product Stage -->
-              <div id="hero-stage" class="lg:col-span-7 order-1 lg:order-2 relative h-[290px] sm:h-[390px] lg:h-[540px] hero-perspective flex items-center justify-center select-none cursor-grab active:cursor-grabbing">
+              <div id="hero-stage" class="lg:col-span-7 order-1 lg:order-2 relative h-[280px] sm:h-[380px] lg:h-[500px] xl:h-[540px] hero-perspective flex items-center justify-center select-none cursor-grab active:cursor-grabbing">
                 <!-- Subtle Light Blue & Light Green Depth Rings (pure white surface) -->
-                <div class="absolute w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] lg:w-[440px] lg:h-[440px] rounded-full border border-light-blue pointer-events-none" aria-hidden="true"></div>
-                <div class="absolute w-[190px] h-[190px] sm:w-[270px] sm:h-[270px] lg:w-[340px] lg:h-[340px] rounded-full bg-light-blue/30 pointer-events-none" aria-hidden="true"></div>
+                <div class="absolute w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] lg:w-[400px] lg:h-[400px] xl:w-[440px] xl:h-[440px] rounded-full border border-light-blue pointer-events-none" aria-hidden="true"></div>
+                <div class="absolute w-[180px] h-[180px] sm:w-[260px] sm:h-[260px] lg:w-[300px] lg:h-[300px] xl:w-[340px] xl:h-[340px] rounded-full bg-light-blue/30 pointer-events-none" aria-hidden="true"></div>
 
                 <!-- 6 Layered 3D Product Cards -->
-                <div data-hero-card="0" class="hero-item-3d absolute w-[220px] sm:w-[300px] lg:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
+                <div data-hero-card="0" class="hero-item-3d absolute w-[210px] sm:w-[290px] lg:w-[330px] xl:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
                   <img src="images/image_1.png" alt="Fresh Exotic Fruits — dragon fruit, mangosteen, and passion fruit" class="w-full aspect-square object-cover rounded">
                 </div>
-                <div data-hero-card="1" class="hero-item-3d absolute w-[220px] sm:w-[300px] lg:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
+                <div data-hero-card="1" class="hero-item-3d absolute w-[210px] sm:w-[290px] lg:w-[330px] xl:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
                   <img src="images/hero-honey.png" alt="Raw Natural Honey with honeycomb and wooden dipper" class="w-full aspect-square object-cover rounded">
                 </div>
-                <div data-hero-card="2" class="hero-item-3d absolute w-[220px] sm:w-[300px] lg:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
+                <div data-hero-card="2" class="hero-item-3d absolute w-[210px] sm:w-[290px] lg:w-[330px] xl:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
                   <img src="images/image_2.png" alt="Artisanal Veg and Non-Veg Pickles with fresh spices" class="w-full aspect-square object-cover rounded">
                 </div>
-                <div data-hero-card="3" class="hero-item-3d absolute w-[220px] sm:w-[300px] lg:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
+                <div data-hero-card="3" class="hero-item-3d absolute w-[210px] sm:w-[290px] lg:w-[330px] xl:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
                   <img src="images/image_3.png" alt="Cold-processed Handmade Soaps with neem and hibiscus" class="w-full aspect-square object-cover rounded">
                 </div>
-                <div data-hero-card="4" class="hero-item-3d absolute w-[220px] sm:w-[300px] lg:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
+                <div data-hero-card="4" class="hero-item-3d absolute w-[210px] sm:w-[290px] lg:w-[330px] xl:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
                   <img src="images/image_4.png" alt="Organic Herbal Products with moringa and tulsi" class="w-full aspect-square object-cover rounded">
                 </div>
-                <div data-hero-card="5" class="hero-item-3d absolute w-[220px] sm:w-[300px] lg:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
+                <div data-hero-card="5" class="hero-item-3d absolute w-[210px] sm:w-[290px] lg:w-[330px] xl:w-[390px] bg-surface rounded-lg border border-outline-variant p-sm sm:p-md shadow-[0_24px_48px_-12px_rgba(0,0,0,0.10)]">
                   <img src="images/image_5.png" alt="Traditional Indian Podis roasted with sesame and curry leaves" class="w-full aspect-square object-cover rounded">
                 </div>
               </div>
@@ -1258,8 +1264,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (offset > 3) offset -= categories.length;
 
           var abs = Math.abs(offset);
-          var spreadX = window.innerWidth < 640 ? 90 : (window.innerWidth < 1024 ? 130 : 170);
-          var spreadZ = window.innerWidth < 640 ? 120 : 180;
+          var spreadX = window.innerWidth < 640 ? 84 : (window.innerWidth < 1280 ? 120 : 165);
+          var spreadZ = window.innerWidth < 640 ? 115 : (window.innerWidth < 1280 ? 145 : 180);
           var tx = offset * spreadX;
           var tz = -abs * spreadZ;
           var ry = offset * -14;

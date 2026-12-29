@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Harvest Catalog — Aranya Harvest</title>
+  <meta name="description" content="Browse Aranya Harvest's full catalog of exotic fruits, raw forest honey, artisanal pickles, traditional podis, handmade soaps, and organic herbals.">
+  <meta property="og:title" content="Harvest Catalog — Aranya Harvest">
+  <meta property="og:description" content="Shop all seasonal Indian botanical and orchard harvests with live multi-currency pricing and global dispatch.">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
@@ -146,8 +150,8 @@
           <div class="lg:col-span-9 xl:col-span-10 flex flex-col gap-md">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
               <h1 id="catalog-heading" class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface">Exotic Fruits — Global Cold-Chain</h1>
-              <div class="flex items-center gap-sm">
-                <input id="catalog-search" type="search" placeholder="Filter items..." aria-label="Filter catalog items" class="h-9 px-md rounded-full border border-outline-variant bg-surface font-body text-body-md focus:border-primary focus:ring-0 w-44 sm:w-56">
+              <div class="flex flex-wrap items-center gap-sm">
+                <input id="catalog-search" type="search" placeholder="Filter items..." aria-label="Filter catalog items" class="h-9 px-md rounded-full border border-outline-variant bg-surface font-body text-body-md focus:border-primary focus:ring-0 flex-1 sm:flex-initial sm:w-48">
                 <select id="catalog-sort" aria-label="Sort catalog" class="h-9 pl-md pr-lg rounded-full border border-outline-variant bg-surface font-label text-label-sm focus:border-primary focus:ring-0">
                   <option value="featured">Featured</option>
                   <option value="price-asc">Price: Low–High</option>
@@ -157,7 +161,7 @@
               </div>
             </div>
 
-            <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-md"></div>
+            <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-md"></div>
           </div>
         </div>
       </div>
