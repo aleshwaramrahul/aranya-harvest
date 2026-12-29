@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harvest Catalog — Aranya Harvest</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'pure-white': '#FFFFFF',
+            'ink-black': '#000000',
+            'light-green': '#D9EED2',
+            'on-light-green': '#0F1F0E',
+            'light-green-hover': '#C6E5BC',
+            'light-blue': '#DCEFFA',
+            'on-light-blue': '#0C1E26',
+            'primary': '#000000',
+            'on-primary': '#FFFFFF',
+            'surface': '#FFFFFF',
+            'on-surface': '#000000',
+            'surface-container-low': '#FCFCFC',
+            'surface-container': '#F1F1F1',
+            'on-surface-variant': '#474747',
+            'outline-variant': '#E2E2E2'
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '24px',
+            'full': '9999px'
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px'
+          },
+          fontFamily: {
+            'display': ['"Playfair"', 'sans-serif'],
+            'headline': ['"Playfair"', 'sans-serif'],
+            'title': ['"Alata"', 'sans-serif'],
+            'body': ['"Alata"', 'sans-serif'],
+            'label': ['"Alata"', 'sans-serif']
+          },
+          fontSize: {
+            'headline-md': ['24px', { lineHeight: '32px', fontWeight: '500' }],
+            'headline-lg-mobile': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+            'title-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }]
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-light-green selection:text-on-light-green overflow-x-clip">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-md sm:px-lg lg:px-2xl h-[68px] lg:h-[76px] flex items-center justify-between gap-sm lg:gap-lg">
+        <div class="flex items-center gap-sm">
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden w-9 h-9 rounded-full border border-outline-variant bg-surface text-on-surface hover:bg-light-green flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <a href="index.html" class="flex items-center gap-md shrink-0 group">
+            <img src="images/logo.svg" alt="Aranya Harvest logo" class="w-12 h-12 rounded-full transition-transform group-hover:scale-105">
+            <span class="flex flex-col">
+              <span class="font-title text-title-lg text-on-surface leading-tight">Aranya Harvest</span>
+              <span class="font-label text-label-sm text-on-surface-variant tracking-wider uppercase">Botanicals &amp; Exports</span>
+            </span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-xs">
+          <a href="index.html" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors">Home</a>
+          <a href="catalog.html" class="px-md py-sm rounded-full bg-light-green text-on-light-green font-label text-label-lg transition-colors">Catalog</a>
+          <a href="index.html#bestsellers" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors">Best Sellers</a>
+          <a href="index.html#about" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors">About Us</a>
+          <a href="index.html#footer" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green hover:text-on-light-green font-label text-label-lg transition-colors">Contact Us</a>
+        </nav>
+
+        <div class="flex items-center gap-xs sm:gap-sm shrink-0">
+          <select id="currency-select" aria-label="Select currency" class="h-9 sm:h-10 pl-sm pr-lg rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-sm focus:border-primary focus:ring-0 cursor-pointer">
+            <option value="USD">USD $</option>
+            <option value="GBP">GBP £</option>
+            <option value="EUR">EUR €</option>
+            <option value="INR">INR ₹</option>
+            <option value="AED">AED</option>
+          </select>
+          <button id="cart-btn" type="button" aria-label="Shopping Cart" class="relative inline-flex items-center gap-xs px-sm sm:px-md h-9 sm:h-10 rounded-full bg-light-green text-on-light-green hover:bg-light-green-hover transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count" class="font-label text-label-sm tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" hidden aria-label="Mobile Navigation" class="lg:hidden border-t border-outline-variant bg-surface px-md py-md flex flex-col gap-xs">
+        <a href="index.html" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green font-label text-label-lg">Home</a>
+        <a href="catalog.html" class="px-md py-sm rounded-full bg-light-green text-on-light-green font-label text-label-lg">Catalog</a>
+        <a href="index.html#bestsellers" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green font-label text-label-lg">Best Sellers</a>
+        <a href="index.html#about" class="px-md py-sm rounded-full text-on-surface hover:bg-light-green font-label text-label-lg">About Us</a>
+      </nav>
+    </header>
+
+    <!-- MAIN CATALOG -->
+    <main class="flex-1 bg-surface py-lg lg:py-xl">
+      <div class="max-w-[1360px] mx-auto px-md sm:px-lg lg:px-2xl flex flex-col gap-lg">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-label text-label-sm text-on-surface-variant">
+          <a href="index.html" class="hover:text-on-surface">Home</a>
+          <span aria-hidden="true">&gt;</span>
+          <span>Harvest Catalog</span>
+          <span aria-hidden="true">&gt;</span>
+          <span id="catalog-breadcrumb" class="text-on-surface font-medium">Exotic Fruits</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <!-- Left Category Sidebar -->
+          <aside aria-label="Catalog Categories" class="lg:col-span-3 xl:col-span-2 lg:sticky lg:top-[92px] border border-outline-variant rounded-md bg-surface overflow-hidden">
+            <div id="catalog-sidebar" class="flex lg:flex-col overflow-x-auto lg:overflow-x-visible divide-x lg:divide-x-0 lg:divide-y divide-outline-variant"></div>
+          </aside>
+
+          <!-- Right Dense Product Grid -->
+          <div class="lg:col-span-9 xl:col-span-10 flex flex-col gap-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <h1 id="catalog-heading" class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface">Exotic Fruits — Global Cold-Chain</h1>
+              <div class="flex items-center gap-sm">
+                <input id="catalog-search" type="search" placeholder="Filter items..." aria-label="Filter catalog items" class="h-9 px-md rounded-full border border-outline-variant bg-surface font-body text-body-md focus:border-primary focus:ring-0 w-44 sm:w-56">
+                <select id="catalog-sort" aria-label="Sort catalog" class="h-9 pl-md pr-lg rounded-full border border-outline-variant bg-surface font-label text-label-sm focus:border-primary focus:ring-0">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low–High</option>
+                  <option value="price-desc">Price: High–Low</option>
+                </select>
+                <span id="catalog-count" class="font-label text-label-sm text-on-surface-variant whitespace-nowrap"></span>
+              </div>
+            </div>
+
+            <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-md"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface border-t border-outline-variant py-lg">
+      <div class="max-w-[1360px] mx-auto px-md sm:px-lg lg:px-2xl flex flex-col sm:flex-row items-center justify-between gap-sm">
+        <span class="font-label text-label-sm text-on-surface-variant">© 2026 Aranya Harvest. All rights reserved.</span>
+        <a href="index.html" class="font-label text-label-sm text-on-surface hover:underline">Back to Storefront Home</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" hidden class="fixed inset-0 z-50 bg-ink-black/30 backdrop-blur-xs flex justify-end" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div class="w-full max-w-md bg-surface h-full border-l border-outline-variant p-xl flex flex-col justify-between shadow-[-16px_0_40px_rgba(0,0,0,0.10)]">
+      <div class="flex items-center justify-between pb-md border-b border-outline-variant">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_bag</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Your Export Bag</h2>
+        </div>
+        <button id="cart-close" type="button" aria-label="Close cart" class="w-9 h-9 rounded-full border border-outline-variant hover:bg-light-green flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto py-md flex flex-col gap-md"></div>
+      <div class="pt-md border-t border-outline-variant flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-on-surface-variant">Estimated Subtotal</span>
+          <span id="cart-subtotal" class="font-title text-title-lg text-on-surface tabular-nums">$0.00</span>
+        </div>
+        <a href="index.html#bestsellers" id="checkout-link" class="w-full text-center py-3.5 rounded-full bg-light-green text-on-light-green hover:bg-light-green-hover font-label text-label-lg transition-colors">
+          Review &amp; Checkout on Storefront
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <div id="quickview-modal" hidden class="fixed inset-0 z-50 bg-ink-black/35 backdrop-blur-xs flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-label="Product Quick View">
+    <div class="w-full max-w-2xl bg-surface border border-outline-variant rounded-lg overflow-hidden shadow-[0_24px_56px_-12px_rgba(0,0,0,0.18)] grid grid-cols-1 md:grid-cols-2">
+      <div class="bg-surface-container-low aspect-square md:aspect-auto">
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover">
+      </div>
+      <div class="p-lg lg:p-xl flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <span class="px-sm py-xs rounded-full bg-light-blue text-on-light-blue font-label text-label-sm">Aranya Harvest Lot</span>
+            <button id="qv-close" type="button" aria-label="Close quick view" class="w-8 h-8 rounded-full border border-outline-variant hover:bg-light-green flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <h3 id="qv-title" class="font-headline text-headline-md text-on-surface"></h3>
+          <p id="qv-desc" class="font-body text-body-md text-on-surface-variant"></p>
+          <div class="flex flex-col gap-xs pt-xs border-t border-outline-variant">
+            <div class="flex items-center gap-xs font-label text-label-sm text-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+              <span id="qv-origin"></span>
+            </div>
+            <div class="flex items-center gap-xs font-label text-label-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_shipping</span>
+              <span id="qv-shelf"></span>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
+          <div class="flex items-baseline justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Export Price</span>
+            <span id="qv-price" class="font-title text-title-lg text-on-surface tabular-nums"></span>
+          </div>
+          <button id="qv-add" type="button" class="w-full inline-flex items-center justify-center gap-sm px-md py-3 rounded-full bg-light-green text-on-light-green hover:bg-light-green-hover font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span>Add to Export Bag</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" hidden class="fixed bottom-lg right-lg z-50 px-lg py-3 rounded-full bg-light-green text-on-light-green border border-primary shadow-[0_12px_28px_-8px_rgba(0,0,0,0.12)] font-label text-label-lg"></div>
+
+  <script>
+    (function () {
+      var CURRENCIES = {
+        USD: { symbol: '$', rate: 1, decimals: 2 },
+        GBP: { symbol: '£', rate: 0.79, decimals: 2 },
+        EUR: { symbol: '€', rate: 0.92, decimals: 2 },
+        INR: { symbol: '₹', rate: 84, decimals: 0 },
+        AED: { symbol: 'AED ', rate: 3.67, decimals: 2 }
+      };
+      var activeCurrency = localStorage.getItem('aranya_currency') || 'USD';
+      if (!CURRENCIES[activeCurrency]) activeCurrency = 'USD';
+
+      function formatPrice(usd) {
+        var cfg = CURRENCIES[activeCurrency] || CURRENCIES.USD;
+        var val = Number(usd) * cfg.rate;
+        return cfg.symbol + (cfg.decimals === 0 ? Math.round(val).toLocaleString() : val.toFixed(cfg.decimals));
+      }
+
+      var cartItems = [];
+      try {
+        var saved = JSON.parse(localStorage.getItem('aranya_cart') || 'null');
+        if (Array.isArray(saved)) cartItems = saved;
+      } catch (e) {}
+      if (cartItems.length === 0 && !localStorage.getItem('aranya_cart')) {
+        cartItems = [
+          { title: 'Nilgiri Purple Mangosteen', price: 28, qty: 1 },
+          { title: 'Kashmiri Acacia Raw Honey', price: 24, qty: 1 },
+          { title: 'Organic Moringa & Tulsi', price: 19, qty: 1 }
+        ];
+      }
+
+      function saveCart() {
+        try { localStorage.setItem('aranya_cart', JSON.stringify(cartItems)); } catch (e) {}
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.hidden = false;
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(function () { t.hidden = true; }, 2000);
+      }
+
+      function renderCart() {
+        var countEl = document.getElementById('cart-count');
+        var listEl = document.getElementById('cart-items');
+        var subEl = document.getElementById('cart-subtotal');
+        var totalQty = cartItems.reduce(function (s, i) { return s + i.qty; }, 0);
+        var totalAmt = cartItems.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+        countEl.textContent = String(totalQty);
+        subEl.textContent = formatPrice(totalAmt);
+        if (cartItems.length === 0) {
+          listEl.innerHTML = '<p class="font-body text-body-md text-on-surface-variant py-xl text-center">Your export bag is empty.</p>';
+          return;
+        }
+        listEl.innerHTML = cartItems.map(function (item, idx) {
+          return '<div class="flex items-center justify-between gap-md p-md rounded-md border border-outline-variant">' +
+            '<div class="flex flex-col">' +
+              '<span class="font-title text-title-md text-on-surface">' + item.title + '</span>' +
+              '<span class="font-label text-label-sm text-on-surface-variant">' + formatPrice(item.price) + ' &times; ' + item.qty + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-xs">' +
+              '<button type="button" onclick="updateCartItem(' + idx + ', -1)" class="w-8 h-8 rounded-full border border-outline-variant hover:bg-light-green flex items-center justify-center">-</button>' +
+              '<span class="w-6 text-center font-label text-label-sm tabular-nums">' + item.qty + '</span>' +
+              '<button type="button" onclick="updateCartItem(' + idx + ', 1)" class="w-8 h-8 rounded-full border border-outline-variant hover:bg-light-green flex items-center justify-center">+</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      window.updateCartItem = function (idx, delta) {
+        cartItems[idx].qty += delta;
+        if (cartItems[idx].qty <= 0) cartItems.splice(idx, 1);
+        saveCart();
+        renderCart();
+        renderCatalog();
+      };
+
+      var CATALOG_CATS = [
+        { id: 'all', name: 'All Harvests', img: 'images/image_1.png', heading: 'All Seasonal Harvests — Global Export' },
+        { id: 'fruits', name: 'Exotic Fruits', img: 'images/image_7.png', heading: 'Exotic Fruits — 24h Air-Freight' },
+        { id: 'honey', name: 'Natural Honey', img: 'images/image_8.png', heading: 'Raw Forest & Highland Honeys' },
+        { id: 'pickles', name: 'Pickles & Podis', img: 'images/image_2.png', heading: 'Artisanal Pickles & Spice Podis' },
+        { id: 'soaps', name: 'Handmade Soaps', img: 'images/image_3.png', heading: 'Cold-Processed Botanical Soaps' },
+        { id: 'herbals', name: 'Herbal Products', img: 'images/image_4.png', heading: 'Organic Single-Origin Herbals' }
+      ];
+
+      var CATALOG_ITEMS = [
+        { id: 'c1', cat: 'fruits', title: 'Nilgiri Purple Mangosteen', weight: '500 g', price: 28, mrp: 34, img: 'images/image_7.png', badge: 'Bestseller', origin: 'Nilgiri Hills, Tamil Nadu', shelf: '24h Air-Freight Cold Chain' },
+        { id: 'c2', cat: 'fruits', title: 'Ruby Dragon Fruit Crate', weight: '1.2 kg', price: 32, mrp: 38, img: 'images/image_1.png', badge: "Season's Best", origin: 'Coorg Orchards, Karnataka', shelf: '24h Air-Freight Cold Chain' },
+        { id: 'c3', cat: 'fruits', title: 'Queen Mangosteen Pack', weight: '1 kg', price: 54, mrp: 64, img: 'images/image_7.png', badge: 'Zero-Wax', origin: 'Nilgiri Hills, Tamil Nadu', shelf: '24h Air-Freight Cold Chain' },
+        { id: 'c4', cat: 'fruits', title: 'Alphonso Mango Export Box', weight: '2 kg (6 pcs)', price: 46, mrp: 56, img: 'images/image_1.png', badge: 'GI Tagged', origin: 'Ratnagiri, Maharashtra', shelf: '24h Air-Freight Cold Chain' },
+        { id: 'c5', cat: 'honey', title: 'Kashmiri Acacia Raw Honey', weight: '250 g', price: 24, mrp: 29, img: 'images/image_8.png', badge: 'Single Origin', origin: 'Pulwama Valleys, Kashmir', shelf: 'Raw Unheated • 24 Months' },
+        { id: 'c6', cat: 'honey', title: 'Wild Forest Multiflora Honey', weight: '500 g', price: 26, mrp: 32, img: 'images/hero-honey.png', badge: 'Raw & Unfiltered', origin: 'Western Ghats Apiaries', shelf: 'Raw Unheated • 24 Months' },
+        { id: 'c7', cat: 'honey', title: 'Kashmiri Acacia Blossom', weight: '500 g', price: 42, mrp: 50, img: 'images/image_8.png', badge: 'Lab Tested', origin: 'Pulwama Valleys, Kashmir', shelf: 'Raw Unheated • 24 Months' },
+        { id: 'c8', cat: 'pickles', title: 'Andhra Gongura Garlic Pickle', weight: '250 g', price: 16, mrp: 20, img: 'images/image_9.png', badge: 'Veg Classic', origin: 'Guntur, Andhra Pradesh', shelf: 'Glass Jar • 12 Months' },
+        { id: 'c9', cat: 'pickles', title: 'Coastal Spiced Prawn Pickle', weight: '300 g', price: 22, mrp: 28, img: 'images/image_2.png', badge: 'Non-Veg', origin: 'Kakinada Coast, AP', shelf: 'Glass Jar • 9 Months' },
+        { id: 'c10', cat: 'pickles', title: 'Sun-Cured Gongura Pickle', weight: '300 g', price: 16, mrp: 21, img: 'images/image_9.png', badge: 'Gingelly Oil', origin: 'Guntur, Andhra Pradesh', shelf: 'Glass Jar • 12 Months' },
+        { id: 'c11', cat: 'pickles', title: 'Karivepaku Curry Leaf Podi', weight: '250 g', price: 14, mrp: 18, img: 'images/image_5.png', badge: 'Stone Ground', origin: 'Madurai, Tamil Nadu', shelf: 'Airtight Tin • 9 Months' },
+        { id: 'c12', cat: 'soaps', title: 'Vetiver & Aloe Cold-Process Soap', weight: '125 g', price: 14, mrp: 18, img: 'images/image_10.png', badge: 'Botanical', origin: 'Alappuzha, Kerala', shelf: '6-Week Cure • Eco Wrap' },
+        { id: 'c13', cat: 'soaps', title: 'Neem & Sandalwood Bar', weight: '125 g', price: 14, mrp: 18, img: 'images/image_3.png', badge: 'Cold Cure', origin: 'Mysore, Karnataka', shelf: '6-Week Cure • Eco Wrap' },
+        { id: 'c14', cat: 'soaps', title: 'Vetiver & Aloe Bath Trio', weight: '3 × 125 g', price: 38, mrp: 46, img: 'images/image_10.png', badge: 'Gift Box', origin: 'Alappuzha, Kerala', shelf: '6-Week Cure • Gift Box' },
+        { id: 'c15', cat: 'herbals', title: 'Organic Moringa & Tulsi', weight: '200 g', price: 19, mrp: 24, img: 'images/image_4.png', badge: 'Shade Dried', origin: 'Coimbatore, Tamil Nadu', shelf: 'Airtight Pouch • 18 Months' },
+        { id: 'c16', cat: 'herbals', title: 'Himalayan Ashwagandha Root', weight: '250 g', price: 21, mrp: 27, img: 'images/image_6.png', badge: 'Single Origin', origin: 'Uttarakhand Foothills', shelf: 'Airtight Pouch • 18 Months' }
+      ];
+
+      var params = new URLSearchParams(window.location.search);
+      var reqCat = params.get('cat');
+      var activeCatalogCat = CATALOG_CATS.some(function (c) { return c.id === reqCat; }) ? reqCat : 'fruits';
+      var qvItem = null;
+
+      window.catalogAdjustCart = function (itemId, delta) {
+        var item = CATALOG_ITEMS.find(function (x) { return x.id === itemId; });
+        if (!item) return;
+        var idx = cartItems.findIndex(function (it) { return it.title === item.title; });
+        if (idx === -1 && delta > 0) {
+          cartItems.push({ title: item.title, price: item.price, qty: delta });
+          showToast('Added ' + item.title + ' to Export Bag');
+        } else if (idx !== -1) {
+          cartItems[idx].qty += delta;
+          if (cartItems[idx].qty <= 0) cartItems.splice(idx, 1);
+        }
+        saveCart();
+        renderCart();
+        renderCatalog();
+      };
+
+      window.catalogQuickView = function (itemId) {
+        var item = CATALOG_ITEMS.find(function (x) { return x.id === itemId; });
+        if (!item) return;
+        qvItem = { title: item.title, price: item.price };
+        document.getElementById('qv-img').src = item.img;
+        document.getElementById('qv-img').alt = item.title;
+        document.getElementById('qv-title').textContent = item.title;
+        document.getElementById('qv-desc').textContent = item.weight + ' — Curated small-batch harvest packed for global dispatch.';
+        document.getElementById('qv-origin').textContent = item.origin;
+        document.getElementById('qv-shelf').textContent = item.shelf;
+        document.getElementById('qv-price').textContent = formatPrice(item.price);
+        document.getElementById('quickview-modal').hidden = false;
+      };
+
+      function renderCatalog() {
+        var sidebarEl = document.getElementById('catalog-sidebar');
+        var gridEl = document.getElementById('catalog-grid');
+        var headingEl = document.getElementById('catalog-heading');
+        var crumbEl = document.getElementById('catalog-breadcrumb');
+        var countEl = document.getElementById('catalog-count');
+        var query = (document.getElementById('catalog-search').value || '').trim().toLowerCase();
+        var sortMode = document.getElementById('catalog-sort').value;
+
+        var activeMeta = CATALOG_CATS.find(function (c) { return c.id === activeCatalogCat; }) || CATALOG_CATS[0];
+        headingEl.textContent = activeMeta.heading;
+        crumbEl.textContent = activeMeta.name;
+
+        sidebarEl.innerHTML = CATALOG_CATS.map(function (c) {
+          var isActive = c.id === activeCatalogCat;
+          var cls = isActive
+            ? 'bg-light-green/60 border-b-2 lg:border-b-0 lg:border-l-4 border-primary text-on-light-green font-medium'
+            : 'bg-surface text-on-surface hover:bg-surface-container-low';
+          return '<button type="button" data-cat-pick="' + c.id + '" class="shrink-0 lg:w-full flex items-center gap-sm px-md py-sm text-left transition-colors ' + cls + '">' +
+            '<img src="' + c.img + '" alt="' + c.name + '" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0">' +
+            '<span class="font-label text-label-sm whitespace-nowrap lg:whitespace-normal">' + c.name + '</span>' +
+          '</button>';
+        }).join('');
+
+        Array.from(sidebarEl.querySelectorAll('[data-cat-pick]')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCatalogCat = btn.getAttribute('data-cat-pick');
+            renderCatalog();
+          });
+        });
+
+        var filtered = CATALOG_ITEMS.filter(function (it) {
+          var matchCat = activeCatalogCat === 'all' || it.cat === activeCatalogCat;
+          var matchQuery = !query || it.title.toLowerCase().includes(query);
+          return matchCat && matchQuery;
+        }).slice();
+
+        if (sortMode === 'price-asc') filtered.sort(function (a, b) { return a.price - b.price; });
+        else if (sortMode === 'price-desc') filtered.sort(function (a, b) { return b.price - a.price; });
+
+        countEl.textContent = filtered.length + ' items';
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = '<p class="col-span-full font-body text-body-md text-on-surface-variant py-xl text-center">No matching harvests in this category.</p>';
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map(function (it) {
+          var found = cartItems.find(function (c) { return c.title === it.title; });
+          var qty = found ? found.qty : 0;
+          var actionBtn = qty > 0
+            ? '<div class="absolute bottom-2 right-2 inline-flex items-center rounded-md bg-primary text-on-primary shadow-sm">' +
+                '<button type="button" onclick="catalogAdjustCart(\'' + it.id + '\', -1)" aria-label="Decrease ' + it.title + '" class="w-7 h-7 flex items-center justify-center font-label text-label-sm hover:opacity-80">-</button>' +
+                '<span class="px-1.5 font-label text-label-sm tabular-nums">' + qty + '</span>' +
+                '<button type="button" onclick="catalogAdjustCart(\'' + it.id + '\', 1)" aria-label="Increase ' + it.title + '" class="w-7 h-7 flex items-center justify-center font-label text-label-sm hover:opacity-80">+</button>' +
+              '</div>'
+            : '<button type="button" onclick="catalogAdjustCart(\'' + it.id + '\', 1)" class="absolute bottom-2 right-2 px-3 py-1 rounded-md bg-surface border border-primary text-on-surface hover:bg-light-green font-label text-label-sm shadow-sm transition-colors">ADD</button>';
+
+          return '<div class="flex flex-col gap-xs">' +
+            '<div class="relative aspect-square rounded-md overflow-hidden bg-surface-container-low border border-outline-variant group">' +
+              '<img src="' + it.img + '" alt="' + it.title + '" loading="lazy" onclick="catalogQuickView(\'' + it.id + '\')" class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform">' +
+              (it.badge ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-light-blue text-on-light-blue font-label text-[11px] leading-tight">' + it.badge + '</span>' : '') +
+              actionBtn +
+            '</div>' +
+            '<div class="flex items-center gap-xs pt-0.5">' +
+              '<span class="px-2 py-0.5 rounded bg-[#168342] text-white font-label text-label-sm tabular-nums">' + formatPrice(it.price) + '</span>' +
+              '<span class="font-body text-label-sm text-on-surface-variant line-through tabular-nums">' + formatPrice(it.mrp) + '</span>' +
+            '</div>' +
+            '<h3 onclick="catalogQuickView(\'' + it.id + '\')" class="font-title text-body-md text-on-surface leading-snug line-clamp-2 cursor-pointer hover:underline">' + it.title + '</h3>' +
+            '<span class="font-label text-label-sm text-on-surface-variant">' + it.weight + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      var curSel = document.getElementById('currency-select');
+      curSel.value = activeCurrency;
+      curSel.addEventListener('change', function () {
+        activeCurrency = curSel.value;
+        try { localStorage.setItem('aranya_currency', activeCurrency); } catch (e) {}
+        renderCart();
+        renderCatalog();
+        showToast('Currency switched to ' + activeCurrency);
+      });
+
+      document.getElementById('catalog-search').addEventListener('input', renderCatalog);
+      document.getElementById('catalog-sort').addEventListener('change', renderCatalog);
+
+      var cartDrawer = document.getElementById('cart-drawer');
+      document.getElementById('cart-btn').addEventListener('click', function () { renderCart(); cartDrawer.hidden = false; });
+      document.getElementById('cart-close').addEventListener('click', function () { cartDrawer.hidden = true; });
+      cartDrawer.addEventListener('click', function (e) { if (e.target === cartDrawer) cartDrawer.hidden = true; });
+
+      var qvModal = document.getElementById('quickview-modal');
+      document.getElementById('qv-close').addEventListener('click', function () { qvModal.hidden = true; });
+      qvModal.addEventListener('click', function (e) { if (e.target === qvModal) qvModal.hidden = true; });
+      document.getElementById('qv-add').addEventListener('click', function () {
+        if (!qvItem) return;
+        var existing = cartItems.find(function (it) { return it.title === qvItem.title; });
+        if (existing) existing.qty += 1;
+        else cartItems.push({ title: qvItem.title, price: qvItem.price, qty: 1 });
+        saveCart();
+        renderCart();
+        renderCatalog();
+        qvModal.hidden = true;
+        showToast('Added ' + qvItem.title + ' to Export Bag');
+      });
+
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileNav = document.getElementById('mobile-nav');
+      menuBtn.addEventListener('click', function () {
+        var h = mobileNav.hidden;
+        mobileNav.hidden = !h;
+        menuBtn.setAttribute('aria-expanded', String(h));
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          cartDrawer.hidden = true;
+          qvModal.hidden = true;
+        }
+      });
+
+      renderCart();
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>
